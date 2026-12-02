@@ -441,3 +441,134 @@
     font-size: clamp(1.25rem, 6vw, 1.7rem);
   }
 }
+
+
+/* Player page: compact player beside an always-visible queue */
+.auraan-player-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.auraan-player-deck {
+  min-width: 0;
+}
+.auraan-player-layout {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 1rem !important;
+}
+.auraan-player-header {
+  margin-bottom: 0.25rem;
+}
+.auraan-player-artwork-block {
+  width: 100%;
+  max-width: none !important;
+  margin: 0.75rem auto 0 !important;
+}
+.auraan-player-artwork-block > div:first-child {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+}
+.auraan-player-artwork {
+  flex: 0 0 112px;
+  width: 112px !important;
+  max-width: 112px !important;
+  border-radius: 15px !important;
+}
+.auraan-player-artwork-block > div:first-child > div:last-child {
+  min-width: 0;
+  flex: 1;
+  margin-top: 0 !important;
+  text-align: left;
+}
+.auraan-player-artwork-block h2 {
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem) !important;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.auraan-player-artwork-block p {
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.auraan-player-progress {
+  width: 100%;
+  max-width: none !important;
+  margin-top: 1.1rem !important;
+}
+.auraan-player-floating {
+  display: none !important;
+}
+.auraan-player-controls {
+  width: 100%;
+  max-width: 360px !important;
+  margin-top: 0.85rem !important;
+  padding: 0 !important;
+}
+.auraan-player-controls > button:nth-child(3) {
+  width: 54px !important;
+  height: 54px !important;
+}
+.auraan-player-actions {
+  margin-top: 0.75rem !important;
+  padding-top: 0.65rem !important;
+}
+.auraan-player-queue {
+  min-width: 0;
+}
+.auraan-player-queue > section > div:last-child {
+  max-height: min(58vh, 540px) !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (min-width: 1100px) {
+  .auraan-player-workspace {
+    grid-template-columns: minmax(300px, 0.82fr) minmax(360px, 1.18fr);
+    gap: 1rem;
+  }
+  .auraan-player-layout {
+    padding: 1.1rem !important;
+  }
+  .auraan-player-artwork-block > div:first-child {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.8rem;
+  }
+  .auraan-player-artwork {
+    flex: 0 0 auto;
+    width: min(100%, 220px) !important;
+    max-width: 220px !important;
+  }
+  .auraan-player-artwork-block > div:first-child > div:last-child {
+    text-align: center;
+  }
+  .auraan-player-queue > section > div:last-child {
+    max-height: calc(100vh - 250px) !important;
+    min-height: 260px;
+  }
+}
+@media (max-width: 1099px) {
+  .auraan-player-artwork {
+    flex-basis: 104px;
+    width: 104px !important;
+    max-width: 104px !important;
+  }
+}
+@media (max-width: 640px) {
+  .auraan-player-layout {
+    padding: 0.9rem !important;
+  }
+  .auraan-player-artwork {
+    flex-basis: 88px;
+    width: 88px !important;
+    max-width: 88px !important;
+  }
+  .auraan-player-artwork-block h2 {
+    font-size: 1.1rem !important;
+  }
+}
