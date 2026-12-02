@@ -816,6 +816,7 @@ function App() {
   const lastRecordedHistoryRef = useRef('')
   const searchInputRef = useRef(null)
   const playlistCoverInputRef = useRef(null)
+  const keyboardControlsRef = useRef(null)
 
   const floatingPlayerWindowRef = useRef(null)
   const floatingPlayerRootRef = useRef(null)
@@ -2258,6 +2259,91 @@ function App() {
     setShowSearchSheet(true)
     setIsSearchHistoryOpen(true)
   }
+
+  // Keep the global keyboard listener stable while reading current player controls.
+  keyboardControlsRef.current = {
+    togglePlay,
+    seekTo,
+    nextPlayerTrack,
+    previousPlayerTrack,
+    currentTime,
+    playingTrack,
+    handleOpenSearch,
+  }
+
+  useEffect(() => {
+    const handleGlobalKeyDown = (event) => {
+      const target = event.target
+      const isTyping =
+        target?.isContentEditable ||
+        target?.closest?.(
+          'input, textarea, select, [contenteditable="true"]',
+        )
+
+      if (isTyping || event.altKey) return
+
+      const controls = keyboardControlsRef.current
+      if (!controls) return
+
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === 'k'
+      ) {
+        event.preventDefault()
+        controls.handleOpenSearch()
+        return
+      }
+
+      const isInteractive =
+        target?.closest?.(
+          'button, a, [role="button"], [role="slider"], summary',
+        )
+
+      if (event.code === 'Space') {
+        if (isInteractive || !controls.playingTrack) return
+        event.preventDefault()
+        controls.togglePlay()
+        return
+      }
+
+      if (event.shiftKey && !event.ctrlKey && !event.metaKey) {
+        const key = event.key.toLowerCase()
+
+        if (key === 'n') {
+          event.preventDefault()
+          controls.nextPlayerTrack()
+        } else if (key === 'p') {
+          event.preventDefault()
+          controls.previousPlayerTrack()
+        }
+
+        return
+      }
+
+      if (
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey &&
+        controls.playingTrack &&
+        (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+      ) {
+        event.preventDefault()
+        controls.seekTo(
+          Math.max(
+            0,
+            controls.currentTime +
+              (event.key === 'ArrowRight' ? 10 : -10),
+          ),
+        )
+      }
+    }
+
+    window.addEventListener('keydown', handleGlobalKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleGlobalKeyDown)
+    }
+  }, [])
 
   /*
    * Player
