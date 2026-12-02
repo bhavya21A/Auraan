@@ -332,3 +332,112 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* AURAAN player workspace — compact desktop composition */
+.auraan-player-layout {
+  display: flex;
+  flex-direction: column;
+}
+.auraan-player-artwork {
+  max-width: min(100%, 300px);
+}
+.auraan-player-artwork-block > div:last-child {
+  margin-top: 1.1rem;
+}
+.auraan-player-artwork-block h2 {
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.auraan-player-progress {
+  margin-top: 1.5rem;
+}
+.auraan-player-controls {
+  margin-top: 1.25rem;
+}
+.auraan-player-controls > button:nth-child(3) {
+  width: 60px;
+  height: 60px;
+}
+.auraan-player-actions {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+}
+.auraan-now-playing {
+  min-width: 0;
+}
+.auraan-now-playing .aspect-video {
+  overflow: hidden;
+  border-radius: 16px;
+}
+@media (min-width: 1350px) {
+  .auraan-player-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto auto;
+    align-items: center;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    row-gap: 0.35rem;
+    padding: clamp(1.25rem, 2vw, 2rem);
+  }
+  .auraan-player-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 0.8rem;
+  }
+  .auraan-player-artwork-block {
+    grid-column: 1;
+    grid-row: 2 / 6;
+    width: 100%;
+    max-width: 280px;
+    margin: 0;
+    align-self: center;
+  }
+  .auraan-player-artwork {
+    max-width: 100%;
+    border-radius: 20px;
+  }
+  .auraan-player-artwork-block > div:last-child {
+    margin-top: 1rem;
+  }
+  .auraan-player-artwork-block h2 {
+    font-size: clamp(1.2rem, 1.5vw, 1.65rem);
+  }
+  .auraan-player-progress,
+  .auraan-player-floating,
+  .auraan-player-controls,
+  .auraan-player-actions {
+    grid-column: 2;
+    width: 100%;
+    max-width: 100%;
+  }
+  .auraan-player-progress {
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+  }
+  .auraan-player-floating {
+    grid-row: 3;
+    justify-content: flex-end;
+    margin-top: 0.4rem;
+  }
+  .auraan-player-controls {
+    grid-row: 4;
+    margin-top: 0.5rem;
+    padding: 0 clamp(0rem, 1.4vw, 1.5rem);
+  }
+  .auraan-player-actions {
+    grid-row: 5;
+    margin-top: 0.7rem;
+    padding-top: 0.8rem;
+  }
+}
+@media (max-width: 767px) {
+  .auraan-player-artwork {
+    max-width: min(78vw, 300px);
+  }
+  .auraan-player-artwork-block h2 {
+    font-size: clamp(1.25rem, 6vw, 1.7rem);
+  }
+}
