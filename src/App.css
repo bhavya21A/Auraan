@@ -572,3 +572,124 @@
     font-size: 1.1rem !important;
   }
 }
+
+
+/* Revert the experimental horizontal player layout.
+   Keep the original centred artwork; reduce only its scale and vertical gaps. */
+.auraan-player-workspace {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.85rem !important;
+}
+.auraan-player-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  padding: 1.1rem 1.25rem 1rem !important;
+}
+.auraan-player-header {
+  margin-bottom: 0 !important;
+}
+.auraan-player-artwork-block {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0.9rem auto 0 !important;
+}
+.auraan-player-artwork-block > div:first-child {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 0 !important;
+  text-align: center !important;
+}
+.auraan-player-artwork {
+  display: block;
+  flex: 0 0 auto !important;
+  width: min(100%, 220px) !important;
+  max-width: 220px !important;
+  border-radius: 20px !important;
+}
+.auraan-player-artwork-block > div:first-child > div:last-child {
+  width: 100%;
+  min-width: 0;
+  flex: initial !important;
+  margin-top: 0.9rem !important;
+  text-align: center !important;
+}
+.auraan-player-artwork-block h2 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem) !important;
+  line-height: 1.2 !important;
+}
+.auraan-player-artwork-block p {
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+}
+.auraan-player-progress {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 1.1rem auto 0 !important;
+}
+.auraan-player-floating {
+  display: none !important;
+}
+.auraan-player-controls {
+  width: 100% !important;
+  max-width: 420px !important;
+  margin: 1rem auto 0 !important;
+  padding: 0 0.25rem !important;
+}
+.auraan-player-controls > button:nth-child(3) {
+  width: 56px !important;
+  height: 56px !important;
+}
+.auraan-player-actions {
+  width: 100%;
+  max-width: 420px !important;
+  margin: 0.85rem auto 0 !important;
+  padding-top: 0.7rem !important;
+}
+.auraan-player-queue {
+  width: 100%;
+  min-width: 0;
+}
+.auraan-player-queue > section > div:last-child {
+  max-height: min(48vh, 420px) !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (min-width: 1100px) {
+  .auraan-player-layout {
+    padding: 1rem 1.25rem 0.9rem !important;
+  }
+  .auraan-player-artwork {
+    width: min(100%, 220px) !important;
+    max-width: 220px !important;
+  }
+  .auraan-player-artwork-block > div:first-child > div:last-child {
+    margin-top: 0.8rem !important;
+  }
+  .auraan-player-progress {
+    margin-top: 0.9rem !important;
+  }
+  .auraan-player-controls {
+    margin-top: 0.8rem !important;
+  }
+  .auraan-player-actions {
+    margin-top: 0.65rem !important;
+    padding-top: 0.55rem !important;
+  }
+  .auraan-player-queue > section > div:last-child {
+    max-height: calc(100vh - 620px) !important;
+    min-height: 100px;
+  }
+}
+@media (max-width: 640px) {
+  .auraan-player-layout {
+    padding: 0.9rem !important;
+  }
+  .auraan-player-artwork {
+    width: min(78vw, 210px) !important;
+    max-width: 210px !important;
+  }
+}
