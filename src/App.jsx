@@ -5279,9 +5279,9 @@ function App() {
 
     return (
       <div className="pb-28 lg:pb-10">
-        <section className="relative overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#101114] shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
-          <div className="relative p-4 sm:p-6 lg:p-8">
-            <div className="flex items-center justify-between">
+        <section className="auraan-player-deck relative overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#101114] shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
+          <div className="auraan-player-layout relative p-4 sm:p-6 lg:p-8">
+            <div className="auraan-player-header flex items-center justify-between">
               <button
                 type="button"
                 onClick={() =>
@@ -5314,9 +5314,9 @@ function App() {
               </button>
             </div>
 
-            <div className="mx-auto mt-7 max-w-2xl">
+            <div className="auraan-player-artwork-block mx-auto mt-7 max-w-2xl">
               <div className="flex flex-col items-center">
-                <div className="relative aspect-square w-full max-w-[360px] overflow-hidden rounded-[24px] bg-[#18191d] shadow-[0_30px_70px_rgba(0,0,0,0.5)] ring-1 ring-white/[0.08]">
+                <div className="auraan-player-artwork relative aspect-square w-full max-w-[360px] overflow-hidden rounded-[24px] bg-[#18191d] shadow-[0_30px_70px_rgba(0,0,0,0.5)] ring-1 ring-white/[0.08]">
                   <Artwork
                     src={currentSong.artwork}
                     className="absolute inset-0 h-full w-full object-cover"
@@ -5344,7 +5344,7 @@ function App() {
               </div>
             </div>
 
-            <div className="mx-auto mt-8 max-w-4xl">
+            <div className="auraan-player-progress mx-auto mt-8 max-w-4xl">
               <div className="mb-2 flex items-center justify-between text-[11px] tabular-nums text-white/30">
                 <span>
                   {formatTime(currentTime)}
@@ -5362,7 +5362,7 @@ function App() {
               />
             </div>
 
-            <div className="mx-auto mt-6 flex max-w-xl justify-center lg:justify-end">
+            <div className="auraan-player-floating mx-auto mt-6 flex max-w-xl justify-center lg:justify-end">
               <button
                 type="button"
                 onClick={() => void openFloatingPlayer()}
@@ -5375,7 +5375,7 @@ function App() {
               </button>
             </div>
 
-            <div className="mx-auto mt-7 flex max-w-xl items-center justify-between px-1 sm:px-4">
+            <div className="auraan-player-controls mx-auto mt-7 flex max-w-xl items-center justify-between px-1 sm:px-4">
               <button
                 type="button"
                 onClick={() =>
@@ -5469,7 +5469,7 @@ function App() {
               </button>
             </div>
 
-            <div className="mx-auto mt-7 flex max-w-xl items-center justify-center gap-3 border-t border-white/[0.06] pt-5">
+            <div className="auraan-player-actions mx-auto mt-7 flex max-w-xl items-center justify-center gap-3 border-t border-white/[0.06] pt-5">
               <button
                 type="button"
                 onClick={() =>
