@@ -5278,7 +5278,7 @@ function App() {
       )
 
     return (
-      <div className="pb-28 lg:pb-10">
+      <div className="auraan-player-workspace pb-28 lg:pb-10">
         <section className="auraan-player-deck relative overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#101114] shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
           <div className="auraan-player-layout relative p-4 sm:p-6 lg:p-8">
             <div className="auraan-player-header flex items-center justify-between">
@@ -5538,22 +5538,28 @@ function App() {
         </section>
 
         {activeQueue.length ? (
-          <div className="mt-5 hidden lg:block">
-          <QueuePanel
-            queue={playerQueue}
-            currentSong={currentSong}
-            onSelectTrack={(track) => {
-              handleOpenPlayer(
-                track,
-                playerQueue,
-                true,
-              )
-            }}
-            onReorderQueue={reorderQueue}
-            onRemoveFromQueue={removeFromQueue}
-          />
+          <div className="auraan-player-queue">
+            <QueuePanel
+              queue={playerQueue}
+              currentSong={currentSong}
+              onSelectTrack={(track) => {
+                handleOpenPlayer(
+                  track,
+                  playerQueue,
+                  true,
+                )
+              }}
+              onReorderQueue={reorderQueue}
+              onRemoveFromQueue={removeFromQueue}
+            />
           </div>
-        ) : null}
+        ) : (
+          <div className="auraan-player-queue">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 text-sm text-white/45">
+              Your queue is empty. Add songs from Browse to keep listening.
+            </div>
+          </div>
+        )}
       </div>
     )
   }
