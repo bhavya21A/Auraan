@@ -5314,7 +5314,7 @@ function App() {
               </button>
             </div>
 
-            <div className="auraan-player-artwork-block mx-auto mt-7 max-w-2xl">
+            <div className="auraan-player-artwork-block mx-auto mt-4 max-w-2xl">
               <div className="flex flex-col items-center">
                 <div className="auraan-player-artwork relative aspect-square w-full max-w-[360px] overflow-hidden rounded-[24px] bg-[#18191d] shadow-[0_30px_70px_rgba(0,0,0,0.5)] ring-1 ring-white/[0.08]">
                   <Artwork
