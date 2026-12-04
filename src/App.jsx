@@ -1792,6 +1792,7 @@ function App() {
     setAlbumError('')
     setSelectedArtist(null)
     setSelectedArtistSongs([])
+    setSelectedArtistCatalogue([])
     setSelectedArtistAlbums([])
     setSelectedArtistSingles([])
     setArtistStatus('idle')
