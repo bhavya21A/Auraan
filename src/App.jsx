@@ -6426,6 +6426,8 @@ function App() {
   repeatMode={repeatMode}
   volume={volume}
   onVolumeChange={setVolume}
+  isFavorite={favorites.some((favoriteTrack) => sameTrack(favoriteTrack, currentSong))}
+  onToggleFavorite={handleToggleFavorite}
   onToggleRepeat={toggleRepeat}
   onTogglePlay={togglePlay}
   onSeek={seekTo}
