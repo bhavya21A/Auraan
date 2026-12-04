@@ -152,6 +152,7 @@ function MiniPlayer({
                 max="100"
                 step="1"
                 value={volume}
+                style={{ '--volume-progress': `${volume}%` }}
                 onChange={(event) => onVolumeChange?.(event.target.value)}
                 aria-label="Volume"
                 className="mini-player-volume-input"
