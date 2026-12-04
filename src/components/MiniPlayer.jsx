@@ -6,6 +6,8 @@ import {
   ListMusic,
   Repeat,
   Repeat1,
+  Volume2,
+  VolumeX,
 } from 'lucide-react'
 import Artwork from './Artwork'
 
@@ -22,6 +24,8 @@ function MiniPlayer({
   currentTime = 0,
   duration = 0,
   repeatMode = 'off',
+  volume = 70,
+  onVolumeChange,
   onTogglePlay,
   onSeek,
   onPreviousTrack,
@@ -139,6 +143,21 @@ function MiniPlayer({
           </div>
 
           <div className="mini-player-utility flex shrink-0 items-center justify-end gap-1 lg:col-start-3 lg:row-start-1">
+            {/* Volume: native audio and YouTube share the same 0–100 control */}
+            <div className="mini-player-volume flex items-center gap-2" title="Volume">
+              {volume === 0 ? <VolumeX size={16} /> : <Volume2 size={16} />}
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value={volume}
+                onChange={(event) => onVolumeChange?.(event.target.value)}
+                aria-label="Volume"
+                className="mini-player-volume-input"
+              />
+            </div>
+
             {/* Repeat */}
             <button
               type="button"
