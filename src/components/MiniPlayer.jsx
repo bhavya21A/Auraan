@@ -8,6 +8,7 @@ import {
   Repeat1,
   Volume2,
   VolumeX,
+  Heart,
 } from 'lucide-react'
 import Artwork from './Artwork'
 
@@ -32,6 +33,8 @@ function MiniPlayer({
   onNextTrack,
   onOpenQueue,
   onToggleRepeat,
+  isFavorite = false,
+  onToggleFavorite,
 }) {
   if (!song) return null
 
@@ -77,6 +80,19 @@ function MiniPlayer({
                 {song.artist}
               </p>
             </div>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation()
+                onToggleFavorite?.(song)
+              }}
+              aria-label={isFavorite ? 'Remove from liked songs' : 'Add to liked songs'}
+              aria-pressed={isFavorite}
+              title={isFavorite ? 'Remove from liked songs' : 'Add to liked songs'}
+              className={`mini-player-like flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${isFavorite ? 'is-liked' : ''}`}
+            >
+              <Heart size={17} fill={isFavorite ? 'currentColor' : 'none'} />
+            </button>
           </div>
 
           {/* Player controls */}
