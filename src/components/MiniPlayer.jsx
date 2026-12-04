@@ -182,18 +182,24 @@ function MiniPlayer({
           <span className="w-8 shrink-0 text-right text-[10px] tabular-nums text-white/45">
             {formatTime(currentTime)}
           </span>
-          <input
-            type="range"
-            min="0"
-            max={Number.isFinite(duration) && duration > 0 ? duration : 0}
-            step="0.1"
-            value={Number.isFinite(currentTime) ? currentTime : 0}
-            onChange={(event) => onSeek?.(event.target.value)}
-            disabled={!Number.isFinite(duration) || duration <= 0}
-            aria-label="Seek through current song"
-            className="mini-player-seek-input"
-            style={{ "--seek-progress": `${progress}%` }}
-          />
+          <div className="mini-player-seek-track">
+            <div
+              className="mini-player-seek-fill"
+              style={{ width: `${progress}%` }}
+              aria-hidden="true"
+            />
+            <input
+              type="range"
+              min="0"
+              max={Number.isFinite(duration) && duration > 0 ? duration : 0}
+              step="0.1"
+              value={Number.isFinite(currentTime) ? currentTime : 0}
+              onChange={(event) => onSeek?.(event.target.value)}
+              disabled={!Number.isFinite(duration) || duration <= 0}
+              aria-label="Seek through current song"
+              className="mini-player-seek-input"
+            />
+          </div>
           <span className="w-8 shrink-0 text-[10px] tabular-nums text-white/45">
             {formatTime(duration)}
           </span>
