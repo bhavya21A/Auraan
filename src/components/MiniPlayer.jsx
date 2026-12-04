@@ -9,6 +9,11 @@ import {
 } from 'lucide-react'
 import Artwork from './Artwork'
 
+function formatTime(value) {
+  const seconds = Math.max(0, Math.floor(Number(value) || 0))
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+}
+
 function MiniPlayer({
   song,
   isPlaying,
@@ -18,7 +23,7 @@ function MiniPlayer({
   duration = 0,
   repeatMode = 'off',
   onTogglePlay,
-  onOpenPlayer,
+  onSeek,
   onPreviousTrack,
   onNextTrack,
   onOpenQueue,
@@ -46,12 +51,7 @@ function MiniPlayer({
       <div className="mx-auto max-w-5xl rounded-[26px] border border-white/10 bg-[#151821]/90 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-xl">
         <div className="flex w-full items-center gap-3 rounded-[22px] bg-white/[0.03] px-2 py-2 text-left">
           {/* Track information */}
-          <button
-            type="button"
-            onClick={onOpenPlayer}
-            className="flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-pink-400/70"
-            aria-label={`Open now playing for ${song.title}`}
-          >
+          <div className="flex min-w-0 flex-1 items-center gap-3 text-left">
             <div
               className={`relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${
                 song.cover || 'from-white/10 to-white/5'
@@ -73,7 +73,7 @@ function MiniPlayer({
                 {song.artist}
               </p>
             </div>
-          </button>
+          </div>
 
           {/* Player controls */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -174,15 +174,26 @@ function MiniPlayer({
           </div>
         </div>
 
-        {/* Progress */}
-        <div
-          className="mt-1 h-0.5 overflow-hidden rounded-full bg-white/10"
-          aria-label="Playback progress"
-        >
-          <div
-            className="h-full bg-pink-500 transition-[width] duration-200"
-            style={{ width: `${progress}%` }}
+        {/* Spotify-style seek bar: drag the thumb or click anywhere on the track */}
+        <div className="mini-player-seek mt-1.5 flex items-center gap-2 px-2">
+          <span className="w-8 shrink-0 text-right text-[10px] tabular-nums text-white/45">
+            {formatTime(currentTime)}
+          </span>
+          <input
+            type="range"
+            min="0"
+            max={Number.isFinite(duration) && duration > 0 ? duration : 0}
+            step="0.1"
+            value={Number.isFinite(currentTime) ? currentTime : 0}
+            onChange={(event) => onSeek?.(event.target.value)}
+            disabled={!Number.isFinite(duration) || duration <= 0}
+            aria-label="Seek through current song"
+            className="mini-player-seek-input"
+            style={{ "--seek-progress": `${progress}%` }}
           />
+          <span className="w-8 shrink-0 text-[10px] tabular-nums text-white/45">
+            {formatTime(duration)}
+          </span>
         </div>
 
         {error ? (
