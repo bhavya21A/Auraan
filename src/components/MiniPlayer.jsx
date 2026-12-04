@@ -48,10 +48,10 @@ function MiniPlayer({
 
   return (
     <div className="fixed inset-x-0 bottom-[76px] z-30 px-3 pb-2 lg:bottom-4 lg:left-[280px] lg:right-4 lg:px-0">
-      <div className="mx-auto max-w-5xl rounded-[26px] border border-white/10 bg-[#151821]/90 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-xl">
-        <div className="flex w-full items-center gap-3 rounded-[22px] bg-white/[0.03] px-2 py-2 text-left">
+      <div className="mini-player-shell mx-auto max-w-6xl rounded-[22px] border border-white/10 bg-[#111820]/95 px-3 py-2 shadow-[0_18px_55px_rgba(0,0,0,0.48)] backdrop-blur-2xl">
+        <div className="mini-player-main grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-1 py-1 lg:grid-cols-[minmax(180px,1fr)_minmax(280px,1.15fr)_minmax(150px,1fr)]">
           {/* Track information */}
-          <div className="flex min-w-0 flex-1 items-center gap-3 text-left">
+          <div className="mini-player-track flex min-w-0 items-center gap-3 text-left">
             <div
               className={`relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${
                 song.cover || 'from-white/10 to-white/5'
@@ -76,7 +76,7 @@ function MiniPlayer({
           </div>
 
           {/* Player controls */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="mini-player-transport flex shrink-0 items-center justify-center gap-1.5 sm:gap-2 lg:col-start-2 lg:row-start-1">
             {/* Previous */}
             <button
               type="button"
@@ -144,7 +144,7 @@ function MiniPlayer({
                 onToggleRepeat?.()
               }}
               disabled={isLoading}
-              className={`flex h-10 w-10 touch-manipulation items-center justify-center rounded-full bg-white/8 transition active:scale-95 disabled:cursor-wait disabled:opacity-50 ${
+              className={`mini-player-repeat flex h-10 w-10 touch-manipulation items-center justify-center rounded-full bg-white/8 transition active:scale-95 disabled:cursor-wait disabled:opacity-50 ${
                 repeatMode !== 'off'
                   ? 'text-pink-400'
                   : 'text-white'
@@ -166,7 +166,7 @@ function MiniPlayer({
                 event.stopPropagation()
                 onOpenQueue()
               }}
-              className="flex h-10 w-10 touch-manipulation items-center justify-center rounded-full bg-white/8 text-white transition active:scale-95"
+              className="mini-player-queue-button flex h-10 w-10 touch-manipulation items-center justify-center rounded-full bg-white/8 text-white transition active:scale-95"
               aria-label="Open queue"
             >
               <ListMusic size={14} />
@@ -175,7 +175,7 @@ function MiniPlayer({
         </div>
 
         {/* Spotify-style seek bar: drag the thumb or click anywhere on the track */}
-        <div className="mini-player-seek mt-1.5 flex items-center gap-2 px-2">
+        <div className="mini-player-seek mt-1.5 flex items-center gap-2 px-2 lg:mx-auto lg:w-[min(38%,440px)] lg:-translate-y-1">
           <span className="w-8 shrink-0 text-right text-[10px] tabular-nums text-white/45">
             {formatTime(currentTime)}
           </span>
