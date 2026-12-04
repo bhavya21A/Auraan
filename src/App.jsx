@@ -784,6 +784,7 @@ function App() {
   const [albumError, setAlbumError] = useState('')
   const [selectedArtist, setSelectedArtist] = useState(null)
   const [selectedArtistSongs, setSelectedArtistSongs] = useState([])
+  const [selectedArtistCatalogue, setSelectedArtistCatalogue] = useState([])
   const [selectedArtistAlbums, setSelectedArtistAlbums] = useState([])
   const [selectedArtistSingles, setSelectedArtistSingles] = useState([])
   const [artistStatus, setArtistStatus] = useState('idle')
@@ -1667,6 +1668,7 @@ function App() {
 
     setSelectedArtist(null)
     setSelectedArtistSongs([])
+    setSelectedArtistCatalogue([])
     setSelectedArtistAlbums([])
     setSelectedArtistSingles([])
     setArtistStatus('idle')
@@ -2973,6 +2975,15 @@ function App() {
           : [],
       )
 
+      setSelectedArtistCatalogue(
+        Array.isArray(response.allSongs)
+          ? response.allSongs
+              .map(normalizeVeromeSong)
+              .filter(Boolean)
+              .filter((song) => song.playable !== false)
+          : [],
+      )
+
       setSelectedArtistAlbums(
         Array.isArray(response.albums)
           ? response.albums
@@ -3146,7 +3157,12 @@ function App() {
                 {selectedArtistSongs.length ? (
                   <button
                     type="button"
-                    onClick={() => handleOpenPlayer(selectedArtistSongs[0], selectedArtistSongs, true)}
+                    onClick={() => {
+                      const catalogue = selectedArtistCatalogue.length
+                        ? selectedArtistCatalogue
+                        : selectedArtistSongs
+                      handleOpenPlayer(catalogue[0], catalogue, true)
+                    }}
                     className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#10141b] transition hover:bg-white/90 active:scale-[0.98]"
                     aria-label={`Play all available songs by ${selectedArtist.name}`}
                   >
