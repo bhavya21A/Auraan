@@ -929,3 +929,66 @@
     display: none !important;
   }
 }
+
+
+/* Reliable two-layer seek bar: visible fill is independent of native range styling */
+.mini-player-seek-track {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+}
+.mini-player-seek-track::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: rgba(255,255,255,.2);
+  pointer-events: none;
+}
+.mini-player-seek-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 1;
+  height: 4px;
+  max-width: 100%;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #9b8cff, #c4b5fd);
+  box-shadow: 0 0 9px rgba(167,139,250,.28);
+  pointer-events: none;
+}
+.mini-player-seek-input {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 16px;
+  background: transparent !important;
+  cursor: pointer;
+}
+.mini-player-seek-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent !important;
+}
+.mini-player-seek-input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent !important;
+}
+.mini-player-seek-input::-moz-range-progress {
+  background: transparent !important;
+}
+.mini-player-seek-input::-webkit-slider-thumb {
+  opacity: 1;
+}
+.mini-player-seek-input::-moz-range-thumb {
+  opacity: 1;
+}
