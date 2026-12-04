@@ -175,8 +175,6 @@ function MiniPlayer({
               <ListMusic size={14} />
             </button>
           </div>
-        </div>
-
         {/* Spotify-style seek bar: drag the thumb or click anywhere on the track */}
         <div className="mini-player-seek mt-1.5 flex items-center gap-2 px-2 lg:mx-auto lg:w-[min(38%,440px)] lg:-translate-y-1">
           <span className="w-8 shrink-0 text-right text-[10px] tabular-nums text-white/45">
@@ -203,6 +201,7 @@ function MiniPlayer({
           <span className="w-8 shrink-0 text-[10px] tabular-nums text-white/45">
             {formatTime(duration)}
           </span>
+        </div>
         </div>
 
         {error ? (
