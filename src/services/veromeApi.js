@@ -478,7 +478,7 @@ export const getVeromeArtist =
     let pagesLoaded = 1
     let catalogueComplete =
       typeof initialStatus.hasMore === 'boolean'
-        ? !initialStatus.hasMore
+        ? (!initialStatus.hasMore && (Number(initialStatus.failedReleaseCount) || 0) === 0)
         : true
     let hasMore = Boolean(initialStatus.hasMore)
     let nextOffset =
@@ -520,7 +520,7 @@ export const getVeromeArtist =
           break
         }
         nextOffset = followingOffset
-        catalogueComplete = !hasMore
+        catalogueComplete = !hasMore && failedReleaseCount === 0
       } catch {
         catalogueComplete = false
         break
