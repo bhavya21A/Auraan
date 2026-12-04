@@ -72,6 +72,23 @@ const request = async (path) => {
   }
 }
 
+const cleanMusicText = (value) =>
+  String(value || '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&#(\d+);/g, (_, code) => {
+      const point = Number(code)
+      return point > 0 && point <= 0x10ffff
+        ? String.fromCodePoint(point)
+        : ''
+    })
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/[�]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+
 const getImage = (images = []) => {
   if (!Array.isArray(images) || images.length === 0) {
     return null
@@ -97,7 +114,7 @@ const getArtistName = (song) => {
     primaryArtists.length > 0
   ) {
     return primaryArtists
-      .map((artist) => artist?.name)
+      .map((artist) => cleanMusicText(artist?.name))
       .filter(Boolean)
       .join(', ')
   }
@@ -150,7 +167,7 @@ const normalizeSong = (song) => {
     song.id != null ? String(song.id) : ''
 
   const title =
-    song.name != null ? String(song.name) : ''
+    song.name != null ? cleanMusicText(song.name) : ''
 
   if (!id || !title) {
     throw new MusicApiError(
@@ -171,7 +188,7 @@ const normalizeSong = (song) => {
     title,
     artist: getArtistName(song),
     album:
-      song.album?.name || 'Unknown album',
+      cleanMusicText(song.album?.name || 'Unknown album'),
     artwork: getImage(song.image),
     duration: Number(song.duration) || 0,
     playable: Boolean(streamUrl),
@@ -202,7 +219,7 @@ const normalizeAlbum = (album) => {
 
   const title =
     album.title != null
-      ? String(album.title)
+      ? cleanMusicText(album.title)
       : ''
 
   if (!id || !title) {
@@ -274,8 +291,8 @@ const normalizeArtist = (artist) => {
   return {
     id,
     provider: 'jiosaavn',
-    name,
-    title: name,
+    name: cleanMusicText(name),
+    title: cleanMusicText(name),
     artwork:
       getImage(artist.image) ||
       artist.image ||
