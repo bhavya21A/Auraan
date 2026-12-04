@@ -80,19 +80,7 @@ function MiniPlayer({
                 {song.artist}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation()
-                onToggleFavorite?.(song)
-              }}
-              aria-label={isFavorite ? 'Remove from liked songs' : 'Add to liked songs'}
-              aria-pressed={isFavorite}
-              title={isFavorite ? 'Remove from liked songs' : 'Add to liked songs'}
-              className={`mini-player-like flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${isFavorite ? 'is-liked' : ''}`}
-            >
-              <Heart size={17} fill={isFavorite ? 'currentColor' : 'none'} />
-            </button>
+
           </div>
 
           {/* Player controls */}
@@ -159,6 +147,21 @@ function MiniPlayer({
           </div>
 
           <div className="mini-player-utility flex shrink-0 items-center justify-end gap-1 lg:col-start-3 lg:row-start-1">
+            {/* Like is grouped with secondary actions, not crowded against the title */}
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation()
+                onToggleFavorite?.(song)
+              }}
+              aria-label={isFavorite ? 'Remove from liked songs' : 'Add to liked songs'}
+              aria-pressed={isFavorite}
+              title={isFavorite ? 'Remove from liked songs' : 'Add to liked songs'}
+              className={`mini-player-like flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${isFavorite ? 'is-liked' : ''}`}
+            >
+              <Heart size={17} fill={isFavorite ? 'currentColor' : 'none'} />
+            </button>
+            <span className="mini-player-action-divider" aria-hidden="true" />
             {/* Volume: native audio and YouTube share the same 0–100 control */}
             <div className="mini-player-volume flex items-center gap-2" title="Volume">
               {volume === 0 ? <VolumeX size={16} /> : <Volume2 size={16} />}
