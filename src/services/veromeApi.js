@@ -445,6 +445,13 @@ export const getVeromeArtist =
             .filter(Boolean)
         : []
 
+    const allSongs =
+      Array.isArray(payload.allSongs)
+        ? payload.allSongs
+            .map((song) => normalizeArtistSong(song, artistName))
+            .filter(Boolean)
+        : topSongs
+
     const albums =
       Array.isArray(
         payload.albums,
@@ -498,6 +505,7 @@ export const getVeromeArtist =
       },
       songs: topSongs,
       topSongs,
+      allSongs,
       albums,
       singles,
     }
