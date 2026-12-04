@@ -1098,3 +1098,38 @@
     width: 58px;
   }
 }
+
+
+/* Mini-player volume: explicit filled track (override the global range well). */
+.auraan-app .mini-player-volume-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #b8a7ff 0%,
+    #b8a7ff var(--volume-progress, 70%),
+    rgba(255,255,255,.2) var(--volume-progress, 70%),
+    rgba(255,255,255,.2) 100%
+  ) !important;
+}
+.auraan-app .mini-player-volume-input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.2) !important;
+}
+.auraan-app .mini-player-volume-input::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: #b8a7ff !important;
+}
+.mini-player-like {
+  color: rgba(235,239,245,.62);
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.mini-player-like:hover { color: #f0eaff; background: rgba(184,167,255,.12); }
+.mini-player-like.is-liked {
+  color: #b8a7ff;
+  background: rgba(139,121,255,.13);
+  border-color: rgba(184,167,255,.28);
+}
