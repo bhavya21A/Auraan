@@ -839,6 +839,8 @@ function App() {
   isLoading: playerLoading,
   error: playerError,
   repeatMode,
+  volume,
+  setVolume,
   toggleRepeat,
   playTrack,
   addToQueue,
@@ -6422,6 +6424,8 @@ function App() {
     currentSong.durationSeconds
   }
   repeatMode={repeatMode}
+  volume={volume}
+  onVolumeChange={setVolume}
   onToggleRepeat={toggleRepeat}
   onTogglePlay={togglePlay}
   onSeek={seekTo}
