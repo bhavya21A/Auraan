@@ -380,6 +380,53 @@ function normalizeSearchAlbum(album) {
 }
 
 
+function cleanArtistDescription(value) {
+  return String(value || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&#(\d+);/g, (_, code) => {
+      const point = Number(code)
+      return point > 0 && point <= 0x10ffff
+        ? String.fromCodePoint(point)
+        : ''
+    })
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => {
+      if (!line) return false
+      if (/^about the artist\s*:?s*$/i.test(line)) return false
+      if (/^(source|sources|reference|references|read more)\s*:/i.test(line)) return false
+      if (/^(from\s+)?wikipedia(?:\s|$|[.:,-])/i.test(line)) return false
+      if (/^\(?\s*(source|via)\s*[:：-]/i.test(line)) return false
+      return true
+    })
+    .join('\n')
+    .replace(/\s+([,.;!?])/g, '$1')
+    .replace(/[�]/g, '')
+    .trim()
+}
+
+function cleanMusicText(value) {
+  return String(value || '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&#(\d+);/g, (_, code) => {
+      const point = Number(code)
+      return point > 0 && point <= 0x10ffff
+        ? String.fromCodePoint(point)
+        : ''
+    })
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/[�]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 function normalizeVeromeArtist(artist) {
   if (!artist || typeof artist !== 'object') return null
 
@@ -392,12 +439,12 @@ function normalizeVeromeArtist(artist) {
           ? String(artist.artistId)
           : ''
 
-  const name = String(
+  const name = cleanMusicText(
     artist.name ||
       artist.title ||
       artist.artistName ||
       '',
-  ).trim()
+  )
 
   if (!id || !name) return null
 
@@ -416,13 +463,8 @@ function normalizeVeromeArtist(artist) {
     provider: 'verome',
     name,
     artwork,
-    subtitle:
-      artist.subtitle ||
-      artist.description ||
-      '',
-    description:
-      artist.description ||
-      '',
+    subtitle: cleanMusicText(artist.subtitle || ''),
+    description: cleanArtistDescription(artist.description),
     subscribers:
       artist.subscribers ||
       artist.monthlyAudience ||
@@ -441,12 +483,12 @@ function normalizeVeromeSong(track) {
 
   const id = String(rawId || '').trim()
 
-  const title = String(
+  const title = cleanMusicText(
     track.title ||
       track.name ||
       track.trackName ||
       '',
-  ).trim()
+  )
 
   const artistEntries = Array.isArray(track.artists)
     ? track.artists
@@ -3067,7 +3109,7 @@ function App() {
               <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-full bg-[#18191d] ring-1 ring-white/[0.08]">
                 <Artwork
                   src={selectedArtist.artwork}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                   iconSize={46}
                 />
               </div>
@@ -3092,9 +3134,25 @@ function App() {
                 ) : null}
 
                 {selectedArtist.description ? (
-                  <p className="mt-4 max-w-2xl whitespace-pre-line text-sm leading-6 text-white/45">
-                    {selectedArtist.description}
-                  </p>
+                  <div className="mt-4 max-w-2xl">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/65">
+                      About the Artist
+                    </h2>
+                    <p className="mt-2 whitespace-pre-line text-sm leading-6 text-white/45">
+                      {selectedArtist.description}
+                    </p>
+                  </div>
+                ) : null}
+                {selectedArtistSongs.length ? (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenPlayer(selectedArtistSongs[0], selectedArtistSongs, true)}
+                    className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#10141b] transition hover:bg-white/90 active:scale-[0.98]"
+                    aria-label={`Play all available songs by ${selectedArtist.name}`}
+                  >
+                    <Play size={15} fill="currentColor" />
+                    Play all
+                  </button>
                 ) : null}
               </div>
             </div>
