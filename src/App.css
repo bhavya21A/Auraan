@@ -992,3 +992,35 @@
 .mini-player-seek-input::-moz-range-thumb {
   opacity: 1;
 }
+
+
+/* Desktop mini-player: timeline is a second row in the center control column */
+@media (min-width: 1024px) {
+  .mini-player-main {
+    grid-template-rows: 40px 22px !important;
+    align-items: center !important;
+    row-gap: 2px !important;
+    column-gap: 18px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+  .mini-player-track { grid-column: 1 !important; grid-row: 1 / span 2 !important; }
+  .mini-player-transport { grid-column: 2 !important; grid-row: 1 !important; }
+  .mini-player-utility { grid-column: 3 !important; grid-row: 1 / span 2 !important; }
+  .mini-player-seek {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    gap: 7px !important;
+  }
+  .mini-player-seek-track, .mini-player-seek-input { height: 14px !important; }
+  .mini-player-seek-track::before, .mini-player-seek-fill { height: 3px !important; }
+  .mini-player-seek-input::-webkit-slider-thumb {
+    width: 9px !important; height: 9px !important; margin-top: -3px !important;
+    box-shadow: 0 0 0 2px rgba(167,139,250,.13) !important;
+  }
+  .mini-player-shell { padding-top: 7px !important; padding-bottom: 7px !important; }
+}
