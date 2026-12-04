@@ -6612,7 +6612,7 @@ function App() {
                     <button
                       type="button"
                       className="auraan-badge"
-                      onClick={() => setActiveTab('Player')}
+                      onClick={() => setQueueOpen(true)}
                       style={{
                         cursor: 'pointer',
                         color: 'rgba(255,255,255,.58)',
