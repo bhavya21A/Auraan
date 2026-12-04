@@ -451,7 +451,9 @@ export const getVeromeArtist =
       }
     }
 
-    addSongs(topSongs)
+    for (const song of topSongs) {
+      if (song?.id) catalogueById.set(song.id, song)
+    }
 
     const firstDiscographySongs =
       Array.isArray(firstPayload.discographySongs)
