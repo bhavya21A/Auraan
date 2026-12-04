@@ -406,16 +406,17 @@ export const getVeromeArtist =
       )
     }
 
-    const payload =
+    const artistPath =
+      `/api/artists/${encodeURIComponent(browseId)}`
+
+    const firstPayload =
       await request(
-        `/api/artists/${encodeURIComponent(
-          browseId,
-        )}`,
+        `${artistPath}?releaseOffset=0&releaseLimit=8`,
       )
 
     if (
-      !payload?.success ||
-      !payload?.artist
+      !firstPayload?.success ||
+      !firstPayload?.artist
     ) {
       throw new VeromeApiError(
         'Verome returned invalid artist data',
@@ -427,59 +428,127 @@ export const getVeromeArtist =
     }
 
     const artistName =
-      payload.artist.name ||
+      firstPayload.artist.name ||
       'Unknown artist'
 
     const topSongs =
-      Array.isArray(
-        payload.topSongs,
-      )
-        ? payload.topSongs
-            .map(
-              (song) =>
-                normalizeArtistSong(
-                  song,
-                  artistName,
-                ),
+      Array.isArray(firstPayload.topSongs)
+        ? firstPayload.topSongs
+            .map((song) =>
+              normalizeArtistSong(song, artistName),
             )
             .filter(Boolean)
         : []
 
-    const allSongs =
-      Array.isArray(payload.allSongs)
-        ? payload.allSongs
-            .map((song) => normalizeArtistSong(song, artistName))
-            .filter(Boolean)
-        : topSongs
+    const catalogueById = new Map()
+    const addSongs = (items) => {
+      if (!Array.isArray(items)) return
+      for (const item of items) {
+        const song = normalizeArtistSong(item, artistName)
+        if (song?.id && !catalogueById.has(song.id)) {
+          catalogueById.set(song.id, song)
+        }
+      }
+    }
+
+    addSongs(topSongs)
+
+    const firstDiscographySongs =
+      Array.isArray(firstPayload.discographySongs)
+        ? firstPayload.discographySongs
+        : Array.isArray(firstPayload.allSongs)
+          ? firstPayload.allSongs.filter(
+              (song) => !topSongs.some(
+                (topSong) => topSong.id === String(song?.videoId || ''),
+              ),
+            )
+          : []
+
+    addSongs(firstDiscographySongs)
+
+    const initialStatus =
+      firstPayload.discographyStatus || {}
+
+    let releaseCount =
+      Number(initialStatus.releaseCount) || 0
+    let failedReleaseCount =
+      Number(initialStatus.failedReleaseCount) || 0
+    let pagesLoaded = 1
+    let catalogueComplete =
+      typeof initialStatus.hasMore === 'boolean'
+        ? !initialStatus.hasMore
+        : true
+    let hasMore = Boolean(initialStatus.hasMore)
+    let nextOffset =
+      (Number(initialStatus.releaseOffset) || 0) +
+      (Number(initialStatus.releaseLimit) || 8)
+
+    // Each Worker request fetches at most eight releases to stay below
+    // Cloudflare Workers Free subrequest limits. Continue page by page.
+    while (hasMore && nextOffset < releaseCount) {
+      try {
+        const page =
+          await request(
+            `${artistPath}?releaseOffset=${nextOffset}&releaseLimit=8`,
+          )
+
+        if (!page?.success) {
+          catalogueComplete = false
+          break
+        }
+
+        addSongs(page.discographySongs)
+        failedReleaseCount +=
+          Number(page.discographyStatus?.failedReleaseCount) || 0
+        pagesLoaded += 1
+
+        const pageStatus =
+          page.discographyStatus || {}
+        const pageOffset =
+          Number(pageStatus.releaseOffset)
+        const pageLimit =
+          Number(pageStatus.releaseLimit) || 8
+        const followingOffset =
+          (Number.isFinite(pageOffset) ? pageOffset : nextOffset) +
+          pageLimit
+
+        hasMore = Boolean(pageStatus.hasMore)
+        if (followingOffset <= nextOffset) {
+          catalogueComplete = false
+          break
+        }
+        nextOffset = followingOffset
+        catalogueComplete = !hasMore
+      } catch {
+        catalogueComplete = false
+        break
+      }
+    }
+
+    const allSongs = [...catalogueById.values()]
 
     const albums =
-      Array.isArray(
-        payload.albums,
-      )
-        ? payload.albums
-            .map(
-              (album) =>
-                normalizeCollection(
-                  album,
-                  'album',
-                  artistName,
-                ),
+      Array.isArray(firstPayload.albums)
+        ? firstPayload.albums
+            .map((album) =>
+              normalizeCollection(
+                album,
+                'album',
+                artistName,
+              ),
             )
             .filter(Boolean)
         : []
 
     const singles =
-      Array.isArray(
-        payload.singles,
-      )
-        ? payload.singles
-            .map(
-              (single) =>
-                normalizeCollection(
-                  single,
-                  'single',
-                  artistName,
-                ),
+      Array.isArray(firstPayload.singles)
+        ? firstPayload.singles
+            .map((single) =>
+              normalizeCollection(
+                single,
+                'single',
+                artistName,
+              ),
             )
             .filter(Boolean)
         : []
@@ -487,27 +556,24 @@ export const getVeromeArtist =
     return {
       provider: 'verome',
       artist: {
-        id: String(
-          payload.artist
-            .browseId,
-        ),
+        id: String(firstPayload.artist.browseId),
         provider: 'verome',
         name: artistName,
-        description:
-          payload.artist
-            .description || '',
-        artwork:
-          payload.artist
-            .thumbnail || null,
-        subscribers:
-          payload.artist
-            .subscribers || null,
+        description: firstPayload.artist.description || '',
+        artwork: firstPayload.artist.thumbnail || null,
+        subscribers: firstPayload.artist.subscribers || null,
       },
       songs: topSongs,
       topSongs,
       allSongs,
       albums,
       singles,
+      discographyStatus: {
+        releaseCount,
+        failedReleaseCount,
+        pagesLoaded,
+        complete: catalogueComplete,
+      },
     }
   }
 
