@@ -6286,7 +6286,7 @@ function App() {
 
                   <button
                     type="button"
-                    onClick={() => setActiveTab('Player')}
+                    onClick={() => setQueueOpen(true)}
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.025] text-white/40 transition hover:bg-white/[0.07] hover:text-white active:scale-95"
                     aria-label="Open full player"
                   >
