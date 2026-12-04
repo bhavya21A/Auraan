@@ -136,6 +136,9 @@ function MiniPlayer({
               <SkipForward size={14} />
             </button>
 
+          </div>
+
+          <div className="mini-player-utility flex shrink-0 items-center justify-end gap-1 lg:col-start-3 lg:row-start-1">
             {/* Repeat */}
             <button
               type="button"
