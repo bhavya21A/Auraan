@@ -6145,10 +6145,6 @@ function App() {
       return renderSelectedArtist()
     }
 
-    if (activeTab === 'Player') {
-      return renderPlayerScreen()
-    }
-
     return renderHomeScreen()
   }
 
@@ -6410,7 +6406,6 @@ function App() {
       {!isQueueOpen &&
       !isLyricsOpen &&
       !playlistModal.open &&
-      activeTab !== 'Player' &&
       currentSong ? (
         <MiniPlayer
   song={currentSong}
@@ -6429,9 +6424,7 @@ function App() {
   repeatMode={repeatMode}
   onToggleRepeat={toggleRepeat}
   onTogglePlay={togglePlay}
-  onOpenPlayer={() =>
-    setActiveTab('Player')
-  }
+  onSeek={seekTo}
   onPreviousTrack={prevTrack}
   onNextTrack={nextTrack}
   onOpenQueue={() =>
