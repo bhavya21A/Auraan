@@ -1024,3 +1024,77 @@
   }
   .mini-player-shell { padding-top: 7px !important; padding-bottom: 7px !important; }
 }
+
+
+/* Spotify-inspired right-side volume control */
+.mini-player-utility {
+  gap: 10px !important;
+}
+.mini-player-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 112px;
+  color: rgba(235,239,245,.72);
+}
+.mini-player-volume-input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 88px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  accent-color: #b8a7ff;
+}
+.mini-player-volume-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #b8a7ff 0%, #b8a7ff var(--volume-progress, 70%), rgba(255,255,255,.2) var(--volume-progress, 70%), rgba(255,255,255,.2) 100%);
+}
+.mini-player-volume-input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.2);
+}
+.mini-player-volume-input::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: #b8a7ff;
+}
+.mini-player-volume-input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -3px;
+  border: 0;
+  border-radius: 50%;
+  background: #e6e0ff;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.mini-player-volume-input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #e6e0ff;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.mini-player-volume:hover .mini-player-volume-input::-webkit-slider-thumb,
+.mini-player-volume-input:focus-visible::-webkit-slider-thumb,
+.mini-player-volume:hover .mini-player-volume-input::-moz-range-thumb,
+.mini-player-volume-input:focus-visible::-moz-range-thumb {
+  opacity: 1;
+}
+@media (max-width: 520px) {
+  .mini-player-volume {
+    min-width: 0;
+  }
+  .mini-player-volume-input {
+    width: 58px;
+  }
+}
