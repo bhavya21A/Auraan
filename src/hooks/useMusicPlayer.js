@@ -460,6 +460,17 @@ export function useMusicPlayer(
   durationRef.current = duration
 }, [duration])
 
+  const [volume, setVolumeState] = useState(70)
+  const volumeRef = useRef(70)
+
+  const setVolume = useCallback((nextVolume) => {
+    const safeVolume = Math.min(100, Math.max(0, Number(nextVolume) || 0))
+    volumeRef.current = safeVolume
+    setVolumeState(safeVolume)
+    if (audioRef.current) audioRef.current.volume = safeVolume / 100
+    try { veromePlayerRef.current?.setVolume?.(safeVolume) } catch { /* Ignore provider volume errors. */ }
+  }, [])
+
   const [
     isLoading,
     setIsLoading,
@@ -759,6 +770,7 @@ export function useMusicPlayer(
                                 ) => {
                                   veromePlayerRef.current =
                                     event.target
+                                  try { event.target.setVolume?.(volumeRef.current) } catch { /* Ignore provider volume errors. */ }
 
                                   veromePlayerKeyRef.current =
                                     String(
@@ -978,6 +990,7 @@ export function useMusicPlayer(
 
     audio.preload =
       'metadata'
+    audio.volume = volumeRef.current / 100
 
     /*
      * Important for mobile background playback.
@@ -2519,6 +2532,8 @@ export function useMusicPlayer(
     isLoading,
     error,
     repeatMode,
+    volume,
+    setVolume,
 
     playTrack,
     togglePlay,
