@@ -712,6 +712,12 @@ function App() {
   const [activeTab, setActiveTab] = useState('Home')
   const [user, setUser] = useState(null)
   const [authLoading, setAuthLoading] = useState(true)
+  const [welcomeElapsed, setWelcomeElapsed] = useState(false)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setWelcomeElapsed(true), 1700)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   /*
    * Currently opened playlist from the sidebar/library.
@@ -6197,14 +6203,25 @@ function App() {
     return renderHomeScreen()
   }
 
-  if (authLoading) {
+  if (authLoading || !welcomeElapsed) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#08090b] text-white">
-        <div className="flex flex-col items-center gap-4">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/15 border-t-white" />
-          <p className="text-sm text-white/45">Loading your account...</p>
-        </div>
-      </div>
+      <main className="auraan-welcome" aria-label="Welcome to Auraan" aria-busy="true">
+        <div className="welcome-grain" aria-hidden="true" />
+        <div className="welcome-topline"><span>PERSONAL AUDIO SPACE</span><span>EST. FOR YOUR EVERY MOMENT</span></div>
+        <section className="welcome-center">
+          <div className="welcome-mark-wrap">
+            <div className="welcome-orbit welcome-orbit-one" />
+            <div className="welcome-orbit welcome-orbit-two" />
+            <div className="welcome-disc"><img src="/logo.png" alt="" className="welcome-logo" /><span className="welcome-disc-glint" /></div>
+            <span className="welcome-spark welcome-spark-one">✳</span><span className="welcome-spark welcome-spark-two">✦</span>
+          </div>
+          <p className="welcome-kicker">YOUR MUSIC. YOUR SPACE.</p>
+          <h1 className="welcome-wordmark">auraan<span>.</span></h1>
+          <p className="welcome-subtitle">Find your rhythm. Stay a while.</p>
+          <div className="welcome-equalizer" aria-label="Loading Auraan"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
+        </section>
+        <div className="welcome-bottomline"><span>MADE FOR THE WAY YOU LISTEN</span><span>GETTING YOUR SPACE READY <b>• • •</b></span></div>
+      </main>
     )
   }
 
